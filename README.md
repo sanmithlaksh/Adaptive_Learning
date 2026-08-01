@@ -1,16 +1,43 @@
-# Integrated AI-Driven Adaptive Mathematics Tutoring System
+# 🎓 Integrated AI-Driven Adaptive Mathematics Tutoring System
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
+[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 An end-to-end, multi-agent AI system combining **Transformer Knowledge Tracing**, **Reinforcement Learning Path Progression**, **Misconception Detection & Tutoring Feedback**, and **Knowledge Graph Prerequisite Validation**.
+
+---
+
+## 🚀 Quickstart: How to Run in Google Colab
+
+Open [Google Colab](https://colab.research.google.com/), create a new notebook, and run these **3 simple commands** in a single code cell:
+
+```python
+# 1. Clone this GitHub Repository
+!git clone https://github.com/sanmithlaksh/Adaptive_Learning.git
+
+# 2. Navigate to project folder & install requirements
+%cd Adaptive_Learning
+!pip install -r requirements.txt
+
+# 3. Launch the Web Application with Live Heatmaps
+!python app_gradio.py
+```
+
+> 💡 **What Happens:**
+> - Automatically trains the SAINT+ Transformer & PPO Reinforcement Learning models.
+> - Launches the interactive **Gradio Web Application** directly inside Colab.
+> - Generates a public `https://xxxx.gradio.live` link to interact with the quiz, model thinking trace, live Student Cognitive Memory Heatmap, and Neural Model Weight Adaptation Heatmap!
 
 ---
 
 ## 📁 Directory Structure & Member Task Breakdown
 
 ```
-adaptive_math_tutoring_system/
-├── README.md                                 # Complete documentation & member contributions breakdown
-├── requirements.txt                          # List of required packages
-├── main.py                                   # End-to-End Pipeline Execution Script
+Adaptive_Learning/
+├── README.md                                 # Documentation & Colab Quickstart guide
+├── requirements.txt                          # Project dependency specifications
+├── main.py                                   # End-to-End Command-Line Pipeline Execution Script
 ├── app_gradio.py                             # Gradio Interactive Web UI & Heatmap Dashboard
 │
 ├── member1_knowledge_tracing/                # Member 1 Contribution
@@ -59,14 +86,15 @@ adaptive_math_tutoring_system/
 
 ---
 
-## 🚀 Execution Instructions
+## 💻 Local Execution Instructions
 
 ### 1. Run Command-Line Integrated Pipeline & Metrics Evaluation
 ```bash
 python main.py
 ```
 
-### 2. Launch Gradio Web Interface with Real-Time Heatmaps
+### 2. Launch Gradio Web Interface Locally
 ```bash
 python app_gradio.py
 ```
+Open your browser at `http://127.0.0.1:7860`.
