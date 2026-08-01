@@ -1,10 +1,21 @@
-"""
-Main Entry Point: Runs the Integrated Mathematics Adaptive Tutoring System
-Demonstrates member-wise task execution and metrics computation.
-"""
+import os
+import sys
+
+# Windows PyTorch DLL Path Auto-Fixer
+if sys.platform == 'win32':
+    torch_lib = os.path.join(os.path.dirname(sys.executable), 'Lib', 'site-packages', 'torch', 'lib')
+    library_bin = os.path.join(os.path.dirname(sys.executable), 'Library', 'bin')
+    if os.path.exists(torch_lib):
+        try: os.add_dll_directory(torch_lib)
+        except Exception: pass
+    if os.path.exists(library_bin):
+        try: os.add_dll_directory(library_bin)
+        except Exception: pass
 
 import numpy as np
+import torch
 from torch.utils.data import DataLoader
+
 from member1_knowledge_tracing import SAINTPlus, generate_synthetic_math_data, train_saint_model
 from member2_rl_path import MathAdaptiveEnv, train_ppo_agent
 from member3_remediation import QUESTION_BANK, FeedbackEngine

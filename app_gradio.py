@@ -1,7 +1,16 @@
-"""
-Gradio Interactive Web Application: Adaptive Mathematics Tutoring System
-Includes Student Quiz, AI Model Thinking Path, Cognitive Memory Heatmap, and Weight Adaptation Heatmap.
-"""
+import os
+import sys
+
+# Windows PyTorch DLL Path Auto-Fixer
+if sys.platform == 'win32':
+    torch_lib = os.path.join(os.path.dirname(sys.executable), 'Lib', 'site-packages', 'torch', 'lib')
+    library_bin = os.path.join(os.path.dirname(sys.executable), 'Library', 'bin')
+    if os.path.exists(torch_lib):
+        try: os.add_dll_directory(torch_lib)
+        except Exception: pass
+    if os.path.exists(library_bin):
+        try: os.add_dll_directory(library_bin)
+        except Exception: pass
 
 import copy
 import numpy as np
@@ -9,6 +18,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import torch
+
 import gradio as gr
 from torch.utils.data import DataLoader
 
