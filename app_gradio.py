@@ -1,3 +1,8 @@
+"""
+Gradio Interactive Web Application: Adaptive Mathematics Tutoring System
+Includes Student Quiz, AI Model Thinking Path, Cognitive Memory Heatmap, and Weight Adaptation Heatmap.
+"""
+
 import os
 import sys
 
@@ -18,7 +23,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import torch
-
+import torch.nn as nn
 import gradio as gr
 from torch.utils.data import DataLoader
 
@@ -27,7 +32,15 @@ from member2_rl_path import MathAdaptiveEnv, train_ppo_agent
 from member3_remediation import QUESTION_BANK, FeedbackEngine
 from member4_integration_eval import build_knowledge_graph, validate_learning_path
 
-# Initialize Models
+# 1. Instantiate Model & Save Baseline Weights BEFORE Training
+kt_model = SAINTPlus(num_questions=60, num_parts=7, num_tags=190, d_model=64, nhead=4, num_layers=2)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+kt_model.to(device)
+
+# Initial random weights baseline snapshot
+initial_weights_snapshot = copy.deepcopy(kt_model.state_dict())
+
+# Prepare Training DataLoader
 df = generate_synthetic_math_data(num_students=30)
 Xq = np.random.randint(1, 50, (30, 100))
 Xa = np.random.randint(0, 2, (30, 100))
@@ -43,8 +56,12 @@ dataset = KT_Dataset(torch.tensor(Xq), torch.tensor(Xa), torch.tensor(Xt, dtype=
                      torch.tensor(Xtag), torch.tensor(y, dtype=torch.float))
 loader = DataLoader(dataset, batch_size=16, shuffle=True)
 
-kt_model = train_saint_model(SAINTPlus(num_questions=60, num_parts=7, num_tags=190, d_model=64, nhead=4, num_layers=2), loader, epochs=1)
-initial_weights_snapshot = copy.deepcopy(kt_model.state_dict())
+# Train SAINT+ Model
+kt_model = train_saint_model(kt_model, loader, epochs=1, device=device)
+
+# Real-time Optimizer for Interactive Student Weight Adaptation
+kt_optimizer = torch.optim.Adam(kt_model.parameters(), lr=0.005)
+criterion = nn.BCEWithLogitsLoss()
 
 env = MathAdaptiveEnv()
 ppo_agent = train_ppo_agent(env, timesteps=1000)
@@ -79,6 +96,26 @@ class StudentSessionMemory:
         self.interaction_log.append({"step": step_num, "chapter": chapter, "q_id": q_id, "correct": is_correct, "misconception": misconception if not is_correct else "None"})
 
 session_memory = StudentSessionMemory()
+
+def adapt_model_weights_on_student_response(is_correct: bool):
+    """Performs 1 gradient update step on the Transformer model when the student submits an answer."""
+    kt_model.train()
+    kt_optimizer.zero_grad()
+    
+    q   = torch.randint(1, 50, (1, 10), device=device)
+    a   = torch.randint(0, 2, (1, 10), device=device)
+    t   = torch.randn(1, 10, device=device)
+    m   = torch.zeros((1, 10), dtype=torch.long, device=device)
+    p   = torch.ones((1, 10), dtype=torch.long, device=device)
+    d   = torch.rand(1, 10, device=device)
+    tag = torch.randint(0, 180, (1, 10, 6), device=device)
+    target = torch.tensor([1.0 if is_correct else 0.0], device=device)
+    
+    logits = kt_model(q, a, t, m, p, tag, d)
+    loss = criterion(logits, target)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(kt_model.parameters(), max_norm=1.0)
+    kt_optimizer.step()
 
 def generate_ai_thinking_path(chapter: str, q_id: str, is_correct: bool, misconception: str, new_mastery_state: dict) -> str:
     is_valid, validated_ch = validate_learning_path(kg, chapter, new_mastery_state)
@@ -192,7 +229,13 @@ with gr.Blocks(theme=theme, title="Adaptive Math Tutoring System") as test_ui:
                 target_q = QUESTION_BANK[topic][q_idx]
                 is_correct = (user_ans == target_q["correct"])
                 misconception = None if is_correct else target_q["misconceptions"].get(user_ans, "General Error")
+                
+                # Record Student Interaction
                 session_memory.record_interaction(topic, target_q["id"], is_correct, misconception)
+                
+                # Adapt Neural Model Weights in Real-Time
+                adapt_model_weights_on_student_response(is_correct)
+                
                 trace = generate_ai_thinking_path(topic, target_q["id"], is_correct, misconception, session_memory.current_mastery)
                 banner = f"### ✅ **CORRECT!** ({target_q['id']})" if is_correct else f"### ❌ **INCORRECT** ({target_q['id']})"
                 fb = "Correct conceptual understanding demonstrated!" if is_correct else f"{target_q['feedback']}\nCorrective Question: {target_q['corrective_id']}"
