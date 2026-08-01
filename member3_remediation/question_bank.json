@@ -1,0 +1,288 @@
+{
+  "Trigonometry": [
+    {
+      "id": "TRIG_01",
+      "question": "Find the value of sin(30°).",
+      "options": ["1/2", "√3/2", "1/√2", "1"],
+      "correct": "1/2",
+      "misconceptions": {
+        "√3/2": "Confused sine with cosine values.",
+        "1/√2": "Confused 30° with 45° angle value."
+      },
+      "feedback": "Remember: sin(30°) = 1/2, while cos(30°) = √3/2.",
+      "corrective_id": "TRIG_02"
+    },
+    {
+      "id": "TRIG_02",
+      "question": "Find the value of cos(60°).",
+      "options": ["1/2", "√3/2", "0", "1"],
+      "correct": "1/2",
+      "misconceptions": {
+        "√3/2": "Confused cos(60°) with cos(30°)."
+      },
+      "feedback": "Remember: cos(60°) = 1/2.",
+      "corrective_id": "TRIG_01"
+    },
+    {
+      "id": "TRIG_03",
+      "question": "Evaluate tan(45°).",
+      "options": ["1", "0", "√3", "1/√3"],
+      "correct": "1",
+      "misconceptions": {
+        "0": "Confused tan(45°) with tan(0°)."
+      },
+      "feedback": "Since tan(θ)=sin(θ)/cos(θ), tan(45°)=1.",
+      "corrective_id": "TRIG_01"
+    },
+    {
+      "id": "TRIG_04",
+      "question": "Simplify: sin²(θ) + cos²(θ).",
+      "options": ["1", "0", "2", "sec²(θ)"],
+      "correct": "1",
+      "misconceptions": {
+        "0": "Confused fundamental identity subtraction."
+      },
+      "feedback": "sin²(θ) + cos²(θ) = 1.",
+      "corrective_id": "TRIG_03"
+    },
+    {
+      "id": "TRIG_05",
+      "question": "If sec(θ) = 2, find cos(θ).",
+      "options": ["1/2", "2", "√3/2", "1"],
+      "correct": "1/2",
+      "misconceptions": {
+        "2": "Forgot secant is reciprocal of cosine."
+      },
+      "feedback": "sec(θ) = 1/cos(θ). Therefore cos(θ) = 1/2.",
+      "corrective_id": "TRIG_02"
+    }
+  ],
+  "BPT": [
+    {
+      "id": "BPT_01",
+      "question": "In △ABC, DE || BC. If AD = 2, DB = 4, AE = 3, find EC.",
+      "options": ["6 cm", "3 cm", "8 cm", "5 cm"],
+      "correct": "6 cm",
+      "misconceptions": {
+        "3 cm": "Used direct addition instead of ratio AD/DB = AE/EC."
+      },
+      "feedback": "AD/DB = AE/EC ➔ 2/4 = 3/EC ➔ EC = 6 cm.",
+      "corrective_id": "BPT_02"
+    },
+    {
+      "id": "BPT_02",
+      "question": "A line parallel to one side of a triangle divides the other two sides in equal ___.",
+      "options": ["Ratio", "Lengths", "Areas", "Perimeters"],
+      "correct": "Ratio",
+      "misconceptions": {
+        "Lengths": "Confused ratio with equal lengths."
+      },
+      "feedback": "BPT states sides are divided in equal ratio.",
+      "corrective_id": "BPT_01"
+    },
+    {
+      "id": "BPT_03",
+      "question": "In △ABC, if AD/DB = 1/3 and total AC = 12 cm, find AE.",
+      "options": ["3 cm", "4 cm", "9 cm", "6 cm"],
+      "correct": "3 cm",
+      "misconceptions": {
+        "4 cm": "Used ratio on full length incorrectly."
+      },
+      "feedback": "AE/AC = AD/AB = 1/4 ➔ AE = 3 cm.",
+      "corrective_id": "BPT_01"
+    },
+    {
+      "id": "BPT_04",
+      "question": "Converse of BPT states that if a line divides two sides proportionally, it is ___ to 3rd side.",
+      "options": ["Parallel", "Perpendicular", "Equal", "Bisecting"],
+      "correct": "Parallel",
+      "misconceptions": {
+        "Perpendicular": "Confused parallel with altitude."
+      },
+      "feedback": "Line is parallel to the third side.",
+      "corrective_id": "BPT_02"
+    },
+    {
+      "id": "BPT_05",
+      "question": "If AD=x, DB=x+2, AE=x-2, EC=x-1 with DE || BC, solve for x.",
+      "options": ["4", "2", "3", "5"],
+      "correct": "4",
+      "misconceptions": {
+        "2": "Algebraic expansion error."
+      },
+      "feedback": "x(x-1) = (x+2)(x-2) ➔ x = 4.",
+      "corrective_id": "BPT_01"
+    }
+  ],
+  "Rational Numbers": [
+    {
+      "id": "RAT_01",
+      "question": "Which of the following is an irrational number?",
+      "options": ["√2", "0.75", "3/5", "√9"],
+      "correct": "√2",
+      "misconceptions": {
+        "√9": "Forgot √9 = 3 is rational."
+      },
+      "feedback": "√2 cannot be expressed as p/q.",
+      "corrective_id": "RAT_02"
+    },
+    {
+      "id": "RAT_02",
+      "question": "Express 0.333... as a rational fraction p/q.",
+      "options": ["1/3", "3/10", "3/100", "1/33"],
+      "correct": "1/3",
+      "misconceptions": {
+        "3/10": "Treated repeating decimal as terminating."
+      },
+      "feedback": "10x - x = 3 ➔ 9x = 3 ➔ x = 1/3.",
+      "corrective_id": "RAT_01"
+    },
+    {
+      "id": "RAT_03",
+      "question": "Find the additive inverse of -5/7.",
+      "options": ["5/7", "-7/5", "7/5", "1"],
+      "correct": "5/7",
+      "misconceptions": {
+        "-7/5": "Confused additive inverse with reciprocal."
+      },
+      "feedback": "-(-5/7) = 5/7.",
+      "corrective_id": "RAT_04"
+    },
+    {
+      "id": "RAT_04",
+      "question": "Find the multiplicative inverse of -4/9.",
+      "options": ["-9/4", "4/9", "9/4", "1"],
+      "correct": "-9/4",
+      "misconceptions": {
+        "4/9": "Flipped sign instead of reciprocal."
+      },
+      "feedback": "Reciprocal of -4/9 is -9/4.",
+      "corrective_id": "RAT_03"
+    },
+    {
+      "id": "RAT_05",
+      "question": "The decimal expansion of 7/8 is ___.",
+      "options": ["Terminating", "Non-terminating repeating", "Non-terminating non-repeating", "Undefined"],
+      "correct": "Terminating",
+      "misconceptions": {
+        "Non-terminating repeating": "Forgot 8 = 2³ prime factor rule."
+      },
+      "feedback": "Denominator 8 = 2³, so decimal terminates.",
+      "corrective_id": "RAT_01"
+    }
+  ],
+  "Probability": [
+    {
+      "id": "PROB_01",
+      "question": "Probability of getting an even number on a fair 6-sided die?",
+      "options": ["1/2", "1/3", "1/6", "2/3"],
+      "correct": "1/2",
+      "misconceptions": {
+        "1/3": "Counted only 2 outcomes instead of {2,4,6}."
+      },
+      "feedback": "Even numbers = {2,4,6}. P = 3/6 = 1/2.",
+      "corrective_id": "PROB_02"
+    },
+    {
+      "id": "PROB_02",
+      "question": "Tossing two fair coins, probability of at least one Head?",
+      "options": ["3/4", "1/2", "1/4", "1"],
+      "correct": "3/4",
+      "misconceptions": {
+        "1/2": "Missed sample space outcomes {HH, HT, TH, TT}."
+      },
+      "feedback": "Outcomes with head = {HH, HT, TH} (3/4).",
+      "corrective_id": "PROB_01"
+    },
+    {
+      "id": "PROB_03",
+      "question": "The probability of a sure event is ___.",
+      "options": ["1", "0", "0.5", "Infinite"],
+      "correct": "1",
+      "misconceptions": {
+        "0.5": "Confused certainty with equal chance."
+      },
+      "feedback": "Probability of sure event is 1.",
+      "corrective_id": "PROB_04"
+    },
+    {
+      "id": "PROB_04",
+      "question": "If P(E) = 0.35, what is P(not E)?",
+      "options": ["0.65", "0.35", "1.35", "-0.35"],
+      "correct": "0.65",
+      "misconceptions": {
+        "0.35": "Forgot P(E) + P(not E) = 1."
+      },
+      "feedback": "P(not E) = 1 - 0.35 = 0.65.",
+      "corrective_id": "PROB_03"
+    },
+    {
+      "id": "PROB_05",
+      "question": "Probability of drawing a King from standard 52-card deck?",
+      "options": ["1/13", "1/52", "4/13", "1/26"],
+      "correct": "1/13",
+      "misconceptions": {
+        "1/52": "Forgot there are 4 Kings."
+      },
+      "feedback": "P = 4/52 = 1/13.",
+      "corrective_id": "PROB_01"
+    }
+  ],
+  "Quadrilaterals": [
+    {
+      "id": "QUAD_01",
+      "question": "Sum of all interior angles of a quadrilateral?",
+      "options": ["360°", "180°", "540°", "720°"],
+      "correct": "360°",
+      "misconceptions": {
+        "180°": "Confused quadrilateral sum with triangle sum."
+      },
+      "feedback": "(4-2)×180° = 360°.",
+      "corrective_id": "QUAD_02"
+    },
+    {
+      "id": "QUAD_02",
+      "question": "A parallelogram with all 4 sides equal and 4 angles 90° is a ___.",
+      "options": ["Square", "Rhombus", "Rectangle", "Trapezium"],
+      "correct": "Square",
+      "misconceptions": {
+        "Rhombus": "Forgot rhombus does not require 90° angles."
+      },
+      "feedback": "Equal sides + 90° angles = Square.",
+      "corrective_id": "QUAD_01"
+    },
+    {
+      "id": "QUAD_03",
+      "question": "Diagonals of a rhombus bisect each other at ___.",
+      "options": ["90°", "60°", "45°", "180°"],
+      "correct": "90°",
+      "misconceptions": {
+        "60°": "Forgot perpendicular bisector property."
+      },
+      "feedback": "Diagonals intersect at 90°.",
+      "corrective_id": "QUAD_02"
+    },
+    {
+      "id": "QUAD_04",
+      "question": "In parallelogram ABCD, if ∠A = 70°, find ∠B.",
+      "options": ["110°", "70°", "180°", "90°"],
+      "correct": "110°",
+      "misconceptions": {
+        "70°": "Confused adjacent angles with opposite angles."
+      },
+      "feedback": "Adjacent angles sum to 180°. 180° - 70° = 110°.",
+      "corrective_id": "QUAD_01"
+    },
+    {
+      "id": "QUAD_05",
+      "question": "A quadrilateral with ONLY ONE pair of parallel sides is a ___.",
+      "options": ["Trapezium", "Parallelogram", "Kite", "Rhombus"],
+      "correct": "Trapezium",
+      "misconceptions": {
+        "Parallelogram": "Confused 1 pair of parallel sides with 2 pairs."
+      },
+      "feedback": "Trapezium has exactly one pair of parallel sides.",
+      "corrective_id": "QUAD_02"
+    }
+  ]
+}

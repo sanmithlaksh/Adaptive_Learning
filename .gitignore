@@ -1,0 +1,29 @@
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter & Colab Checkpoints
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# System & OS Files
+.DS_Store
+Thumbs.db
+
+# Logs & Temporary Data
+*.log
+scratch/
+tmp/
+*.zip
+
+# IDE Files
+.vscode/
+.idea/
