@@ -3,12 +3,13 @@ Member 4: Knowledge Graph, Evaluation & System Integration
 Module: Full Workflow Integration Pipeline
 """
 
-from member1_knowledge_tracing import SAINTPlusKT, get_student_knowledge_state
+from member1_knowledge_tracing import SAINTPlus, get_student_knowledge_state
 from member2_rl_path import MathAdaptiveEnv, PPO, recommend_next_step
 from member3_remediation import QUESTION_BANK, FeedbackEngine
 from .knowledge_graph import build_knowledge_graph, validate_learning_path
 
-def run_pipeline(kt_model: SAINTPlusKT, ppo_agent: PPO, env: MathAdaptiveEnv, feedback_engine: FeedbackEngine):
+def run_pipeline(kt_model: SAINTPlus, ppo_agent: PPO, env: MathAdaptiveEnv, feedback_engine: FeedbackEngine):
+
     print("\n==================================================================")
     print("      INTEGRATED MATHEMATICS ADAPTIVE TUTORING WORKFLOW PIPELINE  ")
     print("==================================================================")
