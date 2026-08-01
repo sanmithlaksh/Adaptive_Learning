@@ -28,6 +28,37 @@ class KT_Dataset(Dataset):
                 self.Xm[idx], self.Xp[idx], self.Xd[idx],
                 self.Xtag[idx], self.y[idx])
 
+def prepare_sequences(df: pd.DataFrame, max_len: int = 15) -> List[Tuple]:
+    """Converts student interaction logs into fixed-length sequence tensors."""
+    sequences = []
+    for user_id, group in df.groupby('user_id'):
+        group = group.sort_values('timestamp')
+        q, c, d, a, t = (
+            group['question_id'].values,
+            group['chapter_idx'].values if 'chapter_idx' in group else np.zeros(len(group), dtype=int),
+            group['difficulty'].values,
+            group['answered_correctly'].values,
+            group['elapsed_time'].values if 'elapsed_time' in group else np.zeros(len(group), dtype=float)
+        )
+        for i in range(2, len(q) + 1):
+            sub_q = q[max(0, i-max_len):i]
+            sub_c = c[max(0, i-max_len):i]
+            sub_d = d[max(0, i-max_len):i]
+            sub_a = a[max(0, i-max_len):i]
+            sub_t = t[max(0, i-max_len):i]
+            
+            target = sub_a[-1]
+            pad_len = max_len - len(sub_q)
+            
+            q_pad = np.pad(sub_q, (pad_len, 0), 'constant', constant_values=0)
+            c_pad = np.pad(sub_c, (pad_len, 0), 'constant', constant_values=0)
+            d_pad = np.pad(sub_d, (pad_len, 0), 'constant', constant_values=0.0)
+            a_pad = np.pad(sub_a[:-1], (pad_len + 1, 0), 'constant', constant_values=0)
+            t_pad = np.pad(sub_t[:-1], (pad_len + 1, 0), 'constant', constant_values=0.0)
+            
+            sequences.append((q_pad, c_pad, d_pad, a_pad, t_pad, target))
+    return sequences
+
 def build_sequences(data: pd.DataFrame, tag2idx: Dict[int, int], max_tags: int = 6):
     seqs = []
     for user_id, user_df in data.groupby('user_id'):
@@ -35,7 +66,7 @@ def build_sequences(data: pd.DataFrame, tag2idx: Dict[int, int], max_tags: int =
 
         q = user_df['question_id'].values.astype(int) + 1
         a = user_df['answered_correctly'].values.astype(int)
-        t = user_df['elapsed_norm'].values.astype(float)
+        t = user_df['elapsed_norm'].values.astype(float) if 'elapsed_norm' in user_df else np.zeros(len(user_df))
         m = user_df['prior_question_elapsed_time'].isna().astype(int).values if 'prior_question_elapsed_time' in user_df else np.zeros(len(user_df), dtype=int)
         p = user_df['part'].values.astype(int) if 'part' in user_df else np.ones(len(user_df), dtype=int)
         d = user_df['difficulty'].values.astype(float)
@@ -118,7 +149,8 @@ def generate_synthetic_math_data(num_students=100, max_seq_len=20):
         seq_len = np.random.randint(10, max_seq_len + 1)
         for t in range(seq_len):
             q_id = np.random.randint(1, 51)
-            part = ((q_id - 1) % 7) + 1
+            chapter_idx = (q_id - 1) % len(CHAPTERS)
+            part = (chapter_idx % 7) + 1
             difficulty = np.random.choice([0.3, 0.5, 0.8])
             p_correct = 1.0 / (1.0 + np.exp(-(user_ability - difficulty) * 4))
             correct = 1 if np.random.rand() < p_correct else 0
@@ -126,7 +158,8 @@ def generate_synthetic_math_data(num_students=100, max_seq_len=20):
             tags_str = f"{q_id} {q_id + 5}"
             records.append({
                 'user_id': user_id, 'timestamp': t, 'question_id': q_id,
-                'part': part, 'difficulty': difficulty, 'prior_question_elapsed_time': elapsed_time,
+                'chapter_idx': chapter_idx, 'part': part, 'difficulty': difficulty,
+                'prior_question_elapsed_time': elapsed_time, 'elapsed_time': elapsed_time,
                 'elapsed_norm': (elapsed_time - 40.0)/20.0,
                 'answered_correctly': correct, 'tags': tags_str,
                 'tag_list': [q_id, q_id + 5]
